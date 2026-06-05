@@ -22,6 +22,8 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"regexp"
+	"strings"
 	"testing"
 	"time"
 )
@@ -205,6 +207,47 @@ func assertBetween[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T
 
 	if actual < lowerBound || actual > upperBound {
 		reason := fmt.Sprintf("expected: between <%v> and <%v> but was: <%v>", lowerBound, upperBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertStartsWith asserts that actual starts with prefix. It will call f.Fatal if it doesn't.
+func assertStartsWith(t *testing.T, prefix string, actual string, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if !strings.HasPrefix(actual, prefix) {
+		reason := fmt.Sprintf("expected: a string starting with <%s> but was: <%s>", prefix, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertEndsWith asserts that actual ends with postfix. It will call f.Fatal if it doesn't.
+func assertEndsWith(t *testing.T, postfix string, actual string, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if !strings.HasSuffix(actual, postfix) {
+		reason := fmt.Sprintf("expected: a string ending with <%s> but was: <%s>", postfix, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertContains asserts that actual contains substring. It will call f.Fatal if it doesn't.
+func assertContains(t *testing.T, substring string, actual string, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if !strings.Contains(actual, substring) {
+		reason := fmt.Sprintf("expected: a string containing <%s> but was: <%s>", substring, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertMatchesRegex asserts that actual matches regex, which needs to include start-of-string (^) and end-of-string ($) anchors if necessary.
+// It will call f.Fatal if it doesn't.
+func assertMatchesRegex(t *testing.T, regex regexp.Regexp, actual string, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if !regex.MatchString(actual) {
+		reason := fmt.Sprintf("expected: a string matching regex <%s> but was: <%s>", regex.String(), actual)
 		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
 	}
 }

@@ -880,6 +880,198 @@ func TestAssertBetweenWithMessageAndLargerValue(t *testing.T) {
 	}
 }
 
+func TestAssertStartsWithWithPrefix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertStartsWith(t, "hello", "hello world")
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertStartsWithWithoutPrefix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertStartsWith(t, "hello", "Hello world")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a string starting with <hello> but was: <Hello world>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertStartsWithWithMessageWithoutPrefix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertStartsWith(t, "hello", "Hello world", "this needs to start with %s", "hello")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to start with hello ==> expected: a string starting with <hello> but was: <Hello world>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertEndsWithWithPostfix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertEndsWith(t, "world", "hello world")
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertEndsWithWithoutPrefix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertEndsWith(t, "world", "hello World")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a string ending with <world> but was: <hello World>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertEndsWithWithMessageWithoutPrefix(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertEndsWith(t, "world", "hello World", "this needs to end with %s", "world")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to end with world ==> expected: a string ending with <world> but was: <hello World>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertContainsWithSubstring(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertContains(t, "lo wo", "hello world")
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertContainsWithoutSubstring(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertContains(t, "lo wo", "hello World")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a string containing <lo wo> but was: <hello World>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertContansWithMessageWithoutSubstring(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertContains(t, "lo wo", "hello World", "this needs to contain %s", "lo wo")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain lo wo ==> expected: a string containing <lo wo> but was: <hello World>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertMatchesRegexWithMatch(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertMatchesRegex(t, *regexp.MustCompile("lo wo"), "hello world")
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertMatchesRegexWithoutMatch(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertMatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a string matching regex <^lo wo> but was: <hello world>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertMatchesRegexWithMessageWithoutMatch(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertMatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world", "this needs to match %s", "^lo wo")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to match ^lo wo ==> expected: a string matching regex <^lo wo> but was: <hello world>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
 func TestAssertPanicsWithPanic(t *testing.T) {
 	var panicked any
 
