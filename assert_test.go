@@ -304,6 +304,90 @@ func TestAssertNotEqualsWithMessageAndEqualValue(t *testing.T) {
 	}
 }
 
+func TestAssertDeepEqualsWithEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 3})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertDeepEqualsWithDifferentValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: <map[a:1 b:2 c:3]> but was: <map[a:1 b:2 c:4]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertDeepEqualsWithDifferentValueWithSameStringValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": "3"})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: map[string]interface {}<map[a:1 b:2 c:3]> but was: map[string]interface {}<map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertDeepEqualsWithDifferentValueWithSameNilInterfaceStringValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertDeepEquals[any](t, "<nil>", nil)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: string<<nil>> but was: <nil>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertDeepEqualsWithMessageAndDifferentValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4}, "this needed to be %v", map[string]any{"a": 1, "b": 2, "c": 3})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be map[a:1 b:2 c:3] ==> expected: <map[a:1 b:2 c:3]> but was: <map[a:1 b:2 c:4]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
 func TestAssertSliceEqualsWithEqualSlices(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()

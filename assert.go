@@ -85,6 +85,32 @@ func assertNotEquals[T comparable](t *testing.T, expected, actual T, messageForm
 	}
 }
 
+// assertDeepEquals asserts that expected and actual are equal according to reflect.DeepEqual. It will call t.Fatal if they are not.
+func assertDeepEquals[T any](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if !reflect.DeepEqual(actual, expected) {
+		actualStringValue := fmt.Sprint(actual)
+		expectedStringValue := fmt.Sprint(expected)
+
+		if actualStringValue == expectedStringValue {
+			formatTypeAndValue := func(value T, stringValue string) string {
+				// only need to check for interface; for other kinds including pointer the string values will not be equal
+				if reflect.TypeFor[T]().Kind() == reflect.Interface && !reflect.ValueOf(value).IsValid() {
+					return "<nil>"
+				}
+
+				return fmt.Sprintf("%v<%s>", reflect.TypeOf(value), stringValue)
+			}
+			reason := fmt.Sprintf("expected: %v but was: %v", formatTypeAndValue(expected, expectedStringValue), formatTypeAndValue(actual, actualStringValue))
+			reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+		} else {
+			reason := fmt.Sprintf("expected: <%v> but was: <%v>", expected, actual)
+			reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+		}
+	}
+}
+
 // assertSliceEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
 func assertSliceEquals[T comparable](t *testing.T, expected, actual []T, messageFormatAndArgs ...any) {
 	t.Helper()
