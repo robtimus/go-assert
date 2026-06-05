@@ -18,6 +18,7 @@
 package assert
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"reflect"
@@ -155,6 +156,56 @@ func assertMapEquals[K comparable, V comparable](t *testing.T, expected, actual 
 
 			return
 		}
+	}
+}
+
+// assertGreaterThan asserts that actual is greater than lowerBound. It will call t.Fatal if it isn't.
+func assertGreaterThan[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if actual <= lowerBound {
+		reason := fmt.Sprintf("expected: greater than <%v> but was: <%v>", lowerBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertGreaterThanOrEqualTo asserts that actual is greater than or equal to lowerBound. It will call t.Fatal if it isn't.
+func assertGreaterThanOrEqualTo[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if actual < lowerBound {
+		reason := fmt.Sprintf("expected: greater than or equal to <%v> but was: <%v>", lowerBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertLessThan asserts that actual is less than upperBound. It will call t.Fatal if it isn't.
+func assertLessThan[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if actual >= upperBound {
+		reason := fmt.Sprintf("expected: less than <%v> but was: <%v>", upperBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertLessThanOrEqualTo asserts that actual is less than or equal to upperBound. It will call t.Fatal if it isn't.
+func assertLessThanOrEqualTo[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if actual > upperBound {
+		reason := fmt.Sprintf("expected: less than or equal to <%v> but was: <%v>", upperBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
+// assertBetween asserts that actual is between lowerBound and upperBound (inclusive). It will call t.Fatal if it isn't.
+func assertBetween[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if actual < lowerBound || actual > upperBound {
+		reason := fmt.Sprintf("expected: between <%v> and <%v> but was: <%v>", lowerBound, upperBound, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
 	}
 }
 

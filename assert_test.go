@@ -592,6 +592,294 @@ func TestAssertMapEqualsWithMessageAndDifferentKey(t *testing.T) {
 	}
 }
 
+func TestAssertGreaterThanWithLargerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThan(t, 5, 6)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertGreaterThanWithEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThan(t, 5, 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: greater than <5> but was: <5>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertGreaterThanWithMessageAndEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThan(t, 5, 5, "this needed to be greater than %v", 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be greater than 5 ==> expected: greater than <5> but was: <5>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertGreaterThanOrEqualToWithEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThanOrEqualTo(t, 5, 5)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertGreaterThanOrEqualToWithSmallerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThanOrEqualTo(t, 5, 4)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: greater than or equal to <5> but was: <4>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertGreaterThanOrEqualToWithMessageAndSmallerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertGreaterThanOrEqualTo(t, 5, 4, "this needed to be greater than or equal to %v", 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be greater than or equal to 5 ==> expected: greater than or equal to <5> but was: <4>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertLessThanWithSmallerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThan(t, 5, 4)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertLessThanWithEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThan(t, 5, 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: less than <5> but was: <5>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertLessThanWithMessageAndEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThan(t, 5, 5, "this needed to be less than %v", 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be less than 5 ==> expected: less than <5> but was: <5>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertLessThanOrEqualToWithEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThanOrEqualTo(t, 5, 5)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertLessThanOrEqualToWithLargerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThanOrEqualTo(t, 5, 6)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: less than or equal to <5> but was: <6>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertLessThanOrEqualToWithMessageAndLargerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertLessThanOrEqualTo(t, 5, 6, "this needed to be less than or equal to %v", 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be less than or equal to 5 ==> expected: less than or equal to <5> but was: <6>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertBetweenWithLowerBoundValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 5)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertBetweenWithUpperBoundValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 10)
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestAssertBetweenWithSmallerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 4)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: between <5> and <10> but was: <4>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertBetweenWithLargerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 11)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: between <5> and <10> but was: <11>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertBetweenWithMessageAndSmallerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 4, "this should be between %d and %d", 5, 10)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this should be between 5 and 10 ==> expected: between <5> and <10> but was: <4>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestAssertBetweenWithMessageAndLargerValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		assertBetween(t, 5, 10, 11, "this should be between %d and %d", 5, 10)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this should be between 5 and 10 ==> expected: between <5> and <10> but was: <11>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
 func TestAssertPanicsWithPanic(t *testing.T) {
 	var panicked any
 
