@@ -10,11 +10,11 @@ import (
 	"time"
 )
 
-func TestAssertTrueWithTrue(t *testing.T) {
+func TestTrueWithTrue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTrue(t, true)
+		True(t, true)
 	})
 
 	if result.failed {
@@ -22,11 +22,11 @@ func TestAssertTrueWithTrue(t *testing.T) {
 	}
 }
 
-func TestAssertTrueWithFalse(t *testing.T) {
+func TestTrueWithFalse(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTrue(t, false)
+		True(t, false)
 	})
 
 	if !result.failed {
@@ -40,11 +40,11 @@ func TestAssertTrueWithFalse(t *testing.T) {
 	}
 }
 
-func TestAssertTrueWithMessageAndFalse(t *testing.T) {
+func TestTrueWithMessageAndFalse(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTrue(t, false, "this needed to be %v", true)
+		True(t, false, "this needed to be %v", true)
 	})
 
 	if !result.failed {
@@ -58,11 +58,11 @@ func TestAssertTrueWithMessageAndFalse(t *testing.T) {
 	}
 }
 
-func TestAssertFalseWithFalse(t *testing.T) {
+func TestFalseWithFalse(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertFalse(t, false)
+		False(t, false)
 	})
 
 	if result.failed {
@@ -70,11 +70,11 @@ func TestAssertFalseWithFalse(t *testing.T) {
 	}
 }
 
-func TestAssertFalseWithTrue(t *testing.T) {
+func TestFalseWithTrue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertFalse(t, true)
+		False(t, true)
 	})
 
 	if !result.failed {
@@ -88,11 +88,11 @@ func TestAssertFalseWithTrue(t *testing.T) {
 	}
 }
 
-func TestAssertFalseWithMessageAndTrue(t *testing.T) {
+func TestFalseWithMessageAndTrue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertFalse(t, true, "this needed to be %v", false)
+		False(t, true, "this needed to be %v", false)
 	})
 
 	if !result.failed {
@@ -106,11 +106,11 @@ func TestAssertFalseWithMessageAndTrue(t *testing.T) {
 	}
 }
 
-func TestAssertNilWithNil(t *testing.T) {
+func TestNilWithNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNil[string](t, nil)
+		Nil[string](t, nil)
 	})
 
 	if result.failed {
@@ -118,13 +118,13 @@ func TestAssertNilWithNil(t *testing.T) {
 	}
 }
 
-func TestAssertNilWithNonNil(t *testing.T) {
+func TestNilWithNonNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
 		s := "foo"
 
-		assertNil(t, &s)
+		Nil(t, &s)
 	})
 
 	if !result.failed {
@@ -138,13 +138,13 @@ func TestAssertNilWithNonNil(t *testing.T) {
 	}
 }
 
-func TestAssertNilWithMessageAndNonNil(t *testing.T) {
+func TestNilWithMessageAndNonNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
 		s := "foo"
 
-		assertNil(t, &s, "this needed to be %v", nil)
+		Nil(t, &s, "this needed to be %v", nil)
 	})
 
 	if !result.failed {
@@ -158,13 +158,13 @@ func TestAssertNilWithMessageAndNonNil(t *testing.T) {
 	}
 }
 
-func TestAssertNotNilWithNonNil(t *testing.T) {
+func TestNotNilWithNonNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
 		s := "foo"
 
-		assertNotNil(t, &s)
+		NotNil(t, &s)
 	})
 
 	if result.failed {
@@ -172,11 +172,11 @@ func TestAssertNotNilWithNonNil(t *testing.T) {
 	}
 }
 
-func TestAssertNotNilWithNil(t *testing.T) {
+func TestNotNilWithNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNotNil[string](t, nil)
+		NotNil[string](t, nil)
 	})
 
 	if !result.failed {
@@ -190,11 +190,11 @@ func TestAssertNotNilWithNil(t *testing.T) {
 	}
 }
 
-func TestAssertNotNilWithMessageAndNil(t *testing.T) {
+func TestNotNilWithMessageAndNil(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNotNil[string](t, nil, "this needed to be non-%v", nil)
+		NotNil[string](t, nil, "this needed to be non-%v", nil)
 	})
 
 	if !result.failed {
@@ -208,11 +208,11 @@ func TestAssertNotNilWithMessageAndNil(t *testing.T) {
 	}
 }
 
-func TestAssertEqualsWithEqualValue(t *testing.T) {
+func TestEqualsWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEquals(t, 5, 5)
+		Equals(t, 5, 5)
 	})
 
 	if result.failed {
@@ -220,11 +220,11 @@ func TestAssertEqualsWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertEqualsWithDifferentValue(t *testing.T) {
+func TestEqualsWithDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEquals(t, 5, 6)
+		Equals(t, 5, 6)
 	})
 
 	if !result.failed {
@@ -238,11 +238,11 @@ func TestAssertEqualsWithDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertEqualsWithMessageAndDifferentValue(t *testing.T) {
+func TestEqualsWithMessageAndDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEquals(t, 5, 6, "this needed to be %v", 5)
+		Equals(t, 5, 6, "this needed to be %v", 5)
 	})
 
 	if !result.failed {
@@ -256,11 +256,11 @@ func TestAssertEqualsWithMessageAndDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertNotEqualsWithDifferentValue(t *testing.T) {
+func TestNotEqualsWithDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNotEquals(t, 5, 6)
+		NotEquals(t, 5, 6)
 	})
 
 	if result.failed {
@@ -268,11 +268,11 @@ func TestAssertNotEqualsWithDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertNotEqualsWithEqualValue(t *testing.T) {
+func TestNotEqualsWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNotEquals(t, 5, 5)
+		NotEquals(t, 5, 5)
 	})
 
 	if !result.failed {
@@ -286,11 +286,11 @@ func TestAssertNotEqualsWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertNotEqualsWithMessageAndEqualValue(t *testing.T) {
+func TestNotEqualsWithMessageAndEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertNotEquals(t, 5, 5, "this needed to not be %v", 5)
+		NotEquals(t, 5, 5, "this needed to not be %v", 5)
 	})
 
 	if !result.failed {
@@ -304,11 +304,11 @@ func TestAssertNotEqualsWithMessageAndEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertDeepEqualsWithEqualValue(t *testing.T) {
+func TestDeepEqualsWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 3})
+		DeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 3})
 	})
 
 	if result.failed {
@@ -316,11 +316,11 @@ func TestAssertDeepEqualsWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertDeepEqualsWithDifferentValue(t *testing.T) {
+func TestDeepEqualsWithDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4})
+		DeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4})
 	})
 
 	if !result.failed {
@@ -334,11 +334,11 @@ func TestAssertDeepEqualsWithDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertDeepEqualsWithDifferentValueWithSameStringValue(t *testing.T) {
+func TestDeepEqualsWithDifferentValueWithSameStringValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": "3"})
+		DeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": "3"})
 	})
 
 	if !result.failed {
@@ -352,11 +352,11 @@ func TestAssertDeepEqualsWithDifferentValueWithSameStringValue(t *testing.T) {
 	}
 }
 
-func TestAssertDeepEqualsWithDifferentValueWithSameNilInterfaceStringValue(t *testing.T) {
+func TestDeepEqualsWithDifferentValueWithSameNilInterfaceStringValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertDeepEquals[any](t, "<nil>", nil)
+		DeepEquals[any](t, "<nil>", nil)
 	})
 
 	if !result.failed {
@@ -370,11 +370,11 @@ func TestAssertDeepEqualsWithDifferentValueWithSameNilInterfaceStringValue(t *te
 	}
 }
 
-func TestAssertDeepEqualsWithMessageAndDifferentValue(t *testing.T) {
+func TestDeepEqualsWithMessageAndDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertDeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4}, "this needed to be %v", map[string]any{"a": 1, "b": 2, "c": 3})
+		DeepEquals(t, map[string]any{"a": 1, "b": 2, "c": 3}, map[string]any{"a": 1, "b": 2, "c": 4}, "this needed to be %v", map[string]any{"a": 1, "b": 2, "c": 3})
 	})
 
 	if !result.failed {
@@ -388,11 +388,11 @@ func TestAssertDeepEqualsWithMessageAndDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertSliceEqualsWithEqualSlices(t *testing.T) {
+func TestSliceEqualsWithEqualSlices(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertSliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3, 4})
+		SliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3, 4})
 	})
 
 	if result.failed {
@@ -400,11 +400,11 @@ func TestAssertSliceEqualsWithEqualSlices(t *testing.T) {
 	}
 }
 
-func TestAssertSliceEqualsWithDifferentLengths(t *testing.T) {
+func TestSliceEqualsWithDifferentLengths(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertSliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3})
+		SliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3})
 	})
 
 	if !result.failed {
@@ -418,11 +418,11 @@ func TestAssertSliceEqualsWithDifferentLengths(t *testing.T) {
 	}
 }
 
-func TestAssertSliceEqualsWithDifferentContent(t *testing.T) {
+func TestSliceEqualsWithDifferentContent(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertSliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 2, 3})
+		SliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 2, 3})
 	})
 
 	if !result.failed {
@@ -436,11 +436,11 @@ func TestAssertSliceEqualsWithDifferentContent(t *testing.T) {
 	}
 }
 
-func TestAssertSliceEqualsWithMessageAndDifferentLengths(t *testing.T) {
+func TestSliceEqualsWithMessageAndDifferentLengths(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertSliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3}, "this needed to be %v", []int{1, 2, 3, 4})
+		SliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 3}, "this needed to be %v", []int{1, 2, 3, 4})
 	})
 
 	if !result.failed {
@@ -454,11 +454,11 @@ func TestAssertSliceEqualsWithMessageAndDifferentLengths(t *testing.T) {
 	}
 }
 
-func TestAssertSliceEqualsWithMessageAndDifferentContent(t *testing.T) {
+func TestSliceEqualsWithMessageAndDifferentContent(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertSliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 2, 3}, "this needed to be %v", []int{1, 2, 3, 4})
+		SliceEquals(t, []int{1, 2, 3, 4}, []int{1, 2, 2, 3}, "this needed to be %v", []int{1, 2, 3, 4})
 	})
 
 	if !result.failed {
@@ -472,11 +472,11 @@ func TestAssertSliceEqualsWithMessageAndDifferentContent(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithEqualMaps(t *testing.T) {
+func TestMapEqualsWithEqualMaps(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 3})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 3})
 	})
 
 	if result.failed {
@@ -484,11 +484,11 @@ func TestAssertMapEqualsWithEqualMaps(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithDifferentLengths(t *testing.T) {
+func TestMapEqualsWithDifferentLengths(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2})
 	})
 
 	if !result.failed {
@@ -502,11 +502,11 @@ func TestAssertMapEqualsWithDifferentLengths(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithDifferentValue(t *testing.T) {
+func TestMapEqualsWithDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 4})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 4})
 	})
 
 	if !result.failed {
@@ -520,11 +520,11 @@ func TestAssertMapEqualsWithDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithDifferentKey(t *testing.T) {
+func TestMapEqualsWithDifferentKey(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "d": 3})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "d": 3})
 	})
 
 	if !result.failed {
@@ -538,11 +538,11 @@ func TestAssertMapEqualsWithDifferentKey(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithMessageAndDifferentLengths(t *testing.T) {
+func TestMapEqualsWithMessageAndDifferentLengths(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
 	})
 
 	if !result.failed {
@@ -556,11 +556,11 @@ func TestAssertMapEqualsWithMessageAndDifferentLengths(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithMessageAndDifferentValue(t *testing.T) {
+func TestMapEqualsWithMessageAndDifferentValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 4}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "c": 4}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
 	})
 
 	if !result.failed {
@@ -574,11 +574,11 @@ func TestAssertMapEqualsWithMessageAndDifferentValue(t *testing.T) {
 	}
 }
 
-func TestAssertMapEqualsWithMessageAndDifferentKey(t *testing.T) {
+func TestMapEqualsWithMessageAndDifferentKey(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "d": 3}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
+		MapEquals(t, map[string]int{"a": 1, "b": 2, "c": 3}, map[string]int{"a": 1, "b": 2, "d": 3}, "this needed to be %v", map[string]int{"a": 1, "b": 2, "c": 3})
 	})
 
 	if !result.failed {
@@ -592,11 +592,11 @@ func TestAssertMapEqualsWithMessageAndDifferentKey(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanWithLargerValue(t *testing.T) {
+func TestGreaterThanWithLargerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThan(t, 5, 6)
+		GreaterThan(t, 5, 6)
 	})
 
 	if result.failed {
@@ -604,11 +604,11 @@ func TestAssertGreaterThanWithLargerValue(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanWithEqualValue(t *testing.T) {
+func TestGreaterThanWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThan(t, 5, 5)
+		GreaterThan(t, 5, 5)
 	})
 
 	if !result.failed {
@@ -622,11 +622,11 @@ func TestAssertGreaterThanWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanWithMessageAndEqualValue(t *testing.T) {
+func TestGreaterThanWithMessageAndEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThan(t, 5, 5, "this needed to be greater than %v", 5)
+		GreaterThan(t, 5, 5, "this needed to be greater than %v", 5)
 	})
 
 	if !result.failed {
@@ -640,11 +640,11 @@ func TestAssertGreaterThanWithMessageAndEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanOrEqualToWithEqualValue(t *testing.T) {
+func TestGreaterThanOrEqualToWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThanOrEqualTo(t, 5, 5)
+		GreaterThanOrEqualTo(t, 5, 5)
 	})
 
 	if result.failed {
@@ -652,11 +652,11 @@ func TestAssertGreaterThanOrEqualToWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanOrEqualToWithSmallerValue(t *testing.T) {
+func TestGreaterThanOrEqualToWithSmallerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThanOrEqualTo(t, 5, 4)
+		GreaterThanOrEqualTo(t, 5, 4)
 	})
 
 	if !result.failed {
@@ -670,11 +670,11 @@ func TestAssertGreaterThanOrEqualToWithSmallerValue(t *testing.T) {
 	}
 }
 
-func TestAssertGreaterThanOrEqualToWithMessageAndSmallerValue(t *testing.T) {
+func TestGreaterThanOrEqualToWithMessageAndSmallerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertGreaterThanOrEqualTo(t, 5, 4, "this needed to be greater than or equal to %v", 5)
+		GreaterThanOrEqualTo(t, 5, 4, "this needed to be greater than or equal to %v", 5)
 	})
 
 	if !result.failed {
@@ -688,11 +688,11 @@ func TestAssertGreaterThanOrEqualToWithMessageAndSmallerValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanWithSmallerValue(t *testing.T) {
+func TestLessThanWithSmallerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThan(t, 5, 4)
+		LessThan(t, 5, 4)
 	})
 
 	if result.failed {
@@ -700,11 +700,11 @@ func TestAssertLessThanWithSmallerValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanWithEqualValue(t *testing.T) {
+func TestLessThanWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThan(t, 5, 5)
+		LessThan(t, 5, 5)
 	})
 
 	if !result.failed {
@@ -718,11 +718,11 @@ func TestAssertLessThanWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanWithMessageAndEqualValue(t *testing.T) {
+func TestLessThanWithMessageAndEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThan(t, 5, 5, "this needed to be less than %v", 5)
+		LessThan(t, 5, 5, "this needed to be less than %v", 5)
 	})
 
 	if !result.failed {
@@ -736,11 +736,11 @@ func TestAssertLessThanWithMessageAndEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanOrEqualToWithEqualValue(t *testing.T) {
+func TestLessThanOrEqualToWithEqualValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThanOrEqualTo(t, 5, 5)
+		LessThanOrEqualTo(t, 5, 5)
 	})
 
 	if result.failed {
@@ -748,11 +748,11 @@ func TestAssertLessThanOrEqualToWithEqualValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanOrEqualToWithLargerValue(t *testing.T) {
+func TestLessThanOrEqualToWithLargerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThanOrEqualTo(t, 5, 6)
+		LessThanOrEqualTo(t, 5, 6)
 	})
 
 	if !result.failed {
@@ -766,11 +766,11 @@ func TestAssertLessThanOrEqualToWithLargerValue(t *testing.T) {
 	}
 }
 
-func TestAssertLessThanOrEqualToWithMessageAndLargerValue(t *testing.T) {
+func TestLessThanOrEqualToWithMessageAndLargerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertLessThanOrEqualTo(t, 5, 6, "this needed to be less than or equal to %v", 5)
+		LessThanOrEqualTo(t, 5, 6, "this needed to be less than or equal to %v", 5)
 	})
 
 	if !result.failed {
@@ -784,11 +784,11 @@ func TestAssertLessThanOrEqualToWithMessageAndLargerValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithLowerBoundValue(t *testing.T) {
+func TestBetweenWithLowerBoundValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 5)
+		Between(t, 5, 10, 5)
 	})
 
 	if result.failed {
@@ -796,11 +796,11 @@ func TestAssertBetweenWithLowerBoundValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithUpperBoundValue(t *testing.T) {
+func TestBetweenWithUpperBoundValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 10)
+		Between(t, 5, 10, 10)
 	})
 
 	if result.failed {
@@ -808,11 +808,11 @@ func TestAssertBetweenWithUpperBoundValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithSmallerValue(t *testing.T) {
+func TestBetweenWithSmallerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 4)
+		Between(t, 5, 10, 4)
 	})
 
 	if !result.failed {
@@ -826,11 +826,11 @@ func TestAssertBetweenWithSmallerValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithLargerValue(t *testing.T) {
+func TestBetweenWithLargerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 11)
+		Between(t, 5, 10, 11)
 	})
 
 	if !result.failed {
@@ -844,11 +844,11 @@ func TestAssertBetweenWithLargerValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithMessageAndSmallerValue(t *testing.T) {
+func TestBetweenWithMessageAndSmallerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 4, "this should be between %d and %d", 5, 10)
+		Between(t, 5, 10, 4, "this should be between %d and %d", 5, 10)
 	})
 
 	if !result.failed {
@@ -862,11 +862,11 @@ func TestAssertBetweenWithMessageAndSmallerValue(t *testing.T) {
 	}
 }
 
-func TestAssertBetweenWithMessageAndLargerValue(t *testing.T) {
+func TestBetweenWithMessageAndLargerValue(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertBetween(t, 5, 10, 11, "this should be between %d and %d", 5, 10)
+		Between(t, 5, 10, 11, "this should be between %d and %d", 5, 10)
 	})
 
 	if !result.failed {
@@ -880,11 +880,11 @@ func TestAssertBetweenWithMessageAndLargerValue(t *testing.T) {
 	}
 }
 
-func TestAssertStartsWithWithPrefix(t *testing.T) {
+func TestStartsWithWithPrefix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertStartsWith(t, "hello", "hello world")
+		StartsWith(t, "hello", "hello world")
 	})
 
 	if result.failed {
@@ -892,11 +892,11 @@ func TestAssertStartsWithWithPrefix(t *testing.T) {
 	}
 }
 
-func TestAssertStartsWithWithoutPrefix(t *testing.T) {
+func TestStartsWithWithoutPrefix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertStartsWith(t, "hello", "Hello world")
+		StartsWith(t, "hello", "Hello world")
 	})
 
 	if !result.failed {
@@ -910,11 +910,11 @@ func TestAssertStartsWithWithoutPrefix(t *testing.T) {
 	}
 }
 
-func TestAssertStartsWithWithMessageWithoutPrefix(t *testing.T) {
+func TestStartsWithWithMessageWithoutPrefix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertStartsWith(t, "hello", "Hello world", "this needs to start with %s", "hello")
+		StartsWith(t, "hello", "Hello world", "this needs to start with %s", "hello")
 	})
 
 	if !result.failed {
@@ -928,11 +928,11 @@ func TestAssertStartsWithWithMessageWithoutPrefix(t *testing.T) {
 	}
 }
 
-func TestAssertEndsWithWithPostfix(t *testing.T) {
+func TestEndsWithWithPostfix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEndsWith(t, "world", "hello world")
+		EndsWith(t, "world", "hello world")
 	})
 
 	if result.failed {
@@ -940,11 +940,11 @@ func TestAssertEndsWithWithPostfix(t *testing.T) {
 	}
 }
 
-func TestAssertEndsWithWithoutPrefix(t *testing.T) {
+func TestEndsWithWithoutPrefix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEndsWith(t, "world", "hello World")
+		EndsWith(t, "world", "hello World")
 	})
 
 	if !result.failed {
@@ -958,11 +958,11 @@ func TestAssertEndsWithWithoutPrefix(t *testing.T) {
 	}
 }
 
-func TestAssertEndsWithWithMessageWithoutPrefix(t *testing.T) {
+func TestEndsWithWithMessageWithoutPrefix(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertEndsWith(t, "world", "hello World", "this needs to end with %s", "world")
+		EndsWith(t, "world", "hello World", "this needs to end with %s", "world")
 	})
 
 	if !result.failed {
@@ -976,11 +976,11 @@ func TestAssertEndsWithWithMessageWithoutPrefix(t *testing.T) {
 	}
 }
 
-func TestAssertContainsWithSubstring(t *testing.T) {
+func TestContainsWithSubstring(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertContains(t, "lo wo", "hello world")
+		Contains(t, "lo wo", "hello world")
 	})
 
 	if result.failed {
@@ -988,11 +988,11 @@ func TestAssertContainsWithSubstring(t *testing.T) {
 	}
 }
 
-func TestAssertContainsWithoutSubstring(t *testing.T) {
+func TestContainsWithoutSubstring(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertContains(t, "lo wo", "hello World")
+		Contains(t, "lo wo", "hello World")
 	})
 
 	if !result.failed {
@@ -1006,11 +1006,11 @@ func TestAssertContainsWithoutSubstring(t *testing.T) {
 	}
 }
 
-func TestAssertContansWithMessageWithoutSubstring(t *testing.T) {
+func TestContansWithMessageWithoutSubstring(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertContains(t, "lo wo", "hello World", "this needs to contain %s", "lo wo")
+		Contains(t, "lo wo", "hello World", "this needs to contain %s", "lo wo")
 	})
 
 	if !result.failed {
@@ -1024,11 +1024,11 @@ func TestAssertContansWithMessageWithoutSubstring(t *testing.T) {
 	}
 }
 
-func TestAssertMatchesRegexWithMatch(t *testing.T) {
+func TestMatchesRegexWithMatch(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMatchesRegex(t, *regexp.MustCompile("lo wo"), "hello world")
+		MatchesRegex(t, *regexp.MustCompile("lo wo"), "hello world")
 	})
 
 	if result.failed {
@@ -1036,11 +1036,11 @@ func TestAssertMatchesRegexWithMatch(t *testing.T) {
 	}
 }
 
-func TestAssertMatchesRegexWithoutMatch(t *testing.T) {
+func TestMatchesRegexWithoutMatch(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world")
+		MatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world")
 	})
 
 	if !result.failed {
@@ -1054,11 +1054,11 @@ func TestAssertMatchesRegexWithoutMatch(t *testing.T) {
 	}
 }
 
-func TestAssertMatchesRegexWithMessageWithoutMatch(t *testing.T) {
+func TestMatchesRegexWithMessageWithoutMatch(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertMatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world", "this needs to match %s", "^lo wo")
+		MatchesRegex(t, *regexp.MustCompile("^lo wo"), "hello world", "this needs to match %s", "^lo wo")
 	})
 
 	if !result.failed {
@@ -1072,13 +1072,13 @@ func TestAssertMatchesRegexWithMessageWithoutMatch(t *testing.T) {
 	}
 }
 
-func TestAssertPanicsWithPanic(t *testing.T) {
+func TestPanicsWithPanic(t *testing.T) {
 	var panicked any
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		panicked = assertPanics(t, func(t *testing.T) {
+		panicked = Panics(t, func(t *testing.T) {
 			t.Helper()
 
 			log.Panic("eek!")
@@ -1096,13 +1096,13 @@ func TestAssertPanicsWithPanic(t *testing.T) {
 	}
 }
 
-func TestAssertPanicsWithNoPanic(t *testing.T) {
+func TestPanicsWithNoPanic(t *testing.T) {
 	var panicked any
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		panicked = assertPanics(t, func(t *testing.T) {
+		panicked = Panics(t, func(t *testing.T) {
 			t.Helper()
 		})
 	})
@@ -1122,13 +1122,13 @@ func TestAssertPanicsWithNoPanic(t *testing.T) {
 	}
 }
 
-func TestAssertPanicsWithMessageAndNoPanic(t *testing.T) {
+func TestPanicsWithMessageAndNoPanic(t *testing.T) {
 	var panicked any
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		panicked = assertPanics(t, func(t *testing.T) {
+		panicked = Panics(t, func(t *testing.T) {
 			t.Helper()
 		}, "this needed to panic with %v", "eek!")
 	})
@@ -1148,7 +1148,7 @@ func TestAssertPanicsWithMessageAndNoPanic(t *testing.T) {
 	}
 }
 
-func TestAssertInstanceOfWithInstance(t *testing.T) {
+func TestInstanceOfWithInstance(t *testing.T) {
 	var instance *string
 
 	result := runTest(t, func(t *testing.T) {
@@ -1156,7 +1156,7 @@ func TestAssertInstanceOfWithInstance(t *testing.T) {
 
 		s := "foo"
 
-		instance = assertInstanceOf[*string](t, &s)
+		instance = InstanceOf[*string](t, &s)
 	})
 
 	if result.failed {
@@ -1174,7 +1174,7 @@ func TestAssertInstanceOfWithInstance(t *testing.T) {
 	}
 }
 
-func TestAssertInstanceOfWithNonInstance(t *testing.T) {
+func TestInstanceOfWithNonInstance(t *testing.T) {
 	var instance *string
 
 	result := runTest(t, func(t *testing.T) {
@@ -1182,7 +1182,7 @@ func TestAssertInstanceOfWithNonInstance(t *testing.T) {
 
 		b := true
 
-		instance = assertInstanceOf[*string](t, b)
+		instance = InstanceOf[*string](t, b)
 	})
 
 	if !result.failed {
@@ -1200,13 +1200,13 @@ func TestAssertInstanceOfWithNonInstance(t *testing.T) {
 	}
 }
 
-func TestAssertInstanceOfWithNil(t *testing.T) {
+func TestInstanceOfWithNil(t *testing.T) {
 	var instance *string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		instance = assertInstanceOf[*string](t, nil)
+		instance = InstanceOf[*string](t, nil)
 	})
 
 	if !result.failed {
@@ -1224,7 +1224,7 @@ func TestAssertInstanceOfWithNil(t *testing.T) {
 	}
 }
 
-func TestAssertInstanceOfWithMessageAndNonInstance(t *testing.T) {
+func TestInstanceOfWithMessageAndNonInstance(t *testing.T) {
 	var instance *string
 
 	result := runTest(t, func(t *testing.T) {
@@ -1232,7 +1232,7 @@ func TestAssertInstanceOfWithMessageAndNonInstance(t *testing.T) {
 
 		b := true
 
-		instance = assertInstanceOf[*string](t, b, "this needed to be a %v", reflect.TypeFor[*string]())
+		instance = InstanceOf[*string](t, b, "this needed to be a %v", reflect.TypeFor[*string]())
 	})
 
 	if !result.failed {
@@ -1250,13 +1250,13 @@ func TestAssertInstanceOfWithMessageAndNonInstance(t *testing.T) {
 	}
 }
 
-func TestAssertInstanceOfWithMessageAndNil(t *testing.T) {
+func TestInstanceOfWithMessageAndNil(t *testing.T) {
 	var instance *string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		instance = assertInstanceOf[*string](t, nil, "this needed to be a %v", reflect.TypeFor[*string]())
+		instance = InstanceOf[*string](t, nil, "this needed to be a %v", reflect.TypeFor[*string]())
 	})
 
 	if !result.failed {
@@ -1274,13 +1274,13 @@ func TestAssertInstanceOfWithMessageAndNil(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutEndsWithinTimeout(t *testing.T) {
+func TestTimeoutEndsWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeout(t, 50*time.Millisecond, func(t *testing.T) string {
+		executableResult = Timeout(t, 50*time.Millisecond, func(t *testing.T) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1300,13 +1300,13 @@ func TestAssertTimeoutEndsWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutDoesNotEndWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeout(t, 30*time.Millisecond, func(t *testing.T) string {
+		executableResult = Timeout(t, 30*time.Millisecond, func(t *testing.T) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1332,13 +1332,13 @@ func TestAssertTimeoutDoesNotEndWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutWithMessageDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeout(t, 30*time.Millisecond, func(t *testing.T) string {
+		executableResult = Timeout(t, 30*time.Millisecond, func(t *testing.T) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1364,11 +1364,11 @@ func TestAssertTimeoutWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutNoReturnEndsWithinTimeout(t *testing.T) {
+func TestTimeoutNoReturnEndsWithinTimeout(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutNoReturn(t, 50*time.Millisecond, func(t *testing.T) {
+		TimeoutNoReturn(t, 50*time.Millisecond, func(t *testing.T) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1380,11 +1380,11 @@ func TestAssertTimeoutNoReturnEndsWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutNoReturnDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutNoReturnDoesNotEndWithinTimeout(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutNoReturn(t, 30*time.Millisecond, func(t *testing.T) {
+		TimeoutNoReturn(t, 30*time.Millisecond, func(t *testing.T) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1402,11 +1402,11 @@ func TestAssertTimeoutNoReturnDoesNotEndWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutNoReturnWithMessageDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutNoReturnWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutNoReturn(t, 30*time.Millisecond, func(t *testing.T) {
+		TimeoutNoReturn(t, 30*time.Millisecond, func(t *testing.T) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1424,13 +1424,13 @@ func TestAssertTimeoutNoReturnWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutPreemptivelyEndsWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyEndsWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeoutPreemptively(t, 50*time.Millisecond, func(t *testing.T, _ context.Context) string {
+		executableResult = TimeoutPreemptively(t, 50*time.Millisecond, func(t *testing.T, _ context.Context) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1450,13 +1450,13 @@ func TestAssertTimeoutPreemptivelyEndsWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutPreemptivelyDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyDoesNotEndWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeoutPreemptively(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) string {
+		executableResult = TimeoutPreemptively(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1482,13 +1482,13 @@ func TestAssertTimeoutPreemptivelyDoesNotEndWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutPreemptivelyWithMessageDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	var executableResult string
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		executableResult = assertTimeoutPreemptively(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) string {
+		executableResult = TimeoutPreemptively(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) string {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1514,13 +1514,13 @@ func TestAssertTimeoutPreemptivelyWithMessageDoesNotEndWithinTimeout(t *testing.
 	}
 }
 
-func TestAssertTimeoutPreemptivelyNoReturnEndsWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyNoReturnEndsWithinTimeout(t *testing.T) {
 	finished := false
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutPreemptivelyNoReturn(t, 50*time.Millisecond, func(t *testing.T, _ context.Context) {
+		TimeoutPreemptivelyNoReturn(t, 50*time.Millisecond, func(t *testing.T, _ context.Context) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1541,13 +1541,13 @@ func TestAssertTimeoutPreemptivelyNoReturnEndsWithinTimeout(t *testing.T) {
 	}
 }
 
-func TestAssertTimeoutPreemptivelyNoReturnDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyNoReturnDoesNotEndWithinTimeout(t *testing.T) {
 	finished := false
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutPreemptivelyNoReturn(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) {
+		TimeoutPreemptivelyNoReturn(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)
@@ -1574,13 +1574,13 @@ func TestAssertTimeoutPreemptivelyNoReturnDoesNotEndWithinTimeout(t *testing.T) 
 	}
 }
 
-func TestAssertTimeoutPreemptivelyNoReturnWithMessageDoesNotEndWithinTimeout(t *testing.T) {
+func TestTimeoutPreemptivelyNoReturnWithMessageDoesNotEndWithinTimeout(t *testing.T) {
 	finished := false
 
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
 
-		assertTimeoutPreemptivelyNoReturn(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) {
+		TimeoutPreemptivelyNoReturn(t, 30*time.Millisecond, func(t *testing.T, _ context.Context) {
 			t.Helper()
 
 			time.Sleep(40 * time.Millisecond)

@@ -28,8 +28,10 @@ import (
 	"time"
 )
 
-// assertTrue asserts that condition is true. It will call t.Fatal if it is not.
-func assertTrue(t *testing.T, condition bool, messageFormatAndArgs ...any) {
+// boolean assertions
+
+// True asserts that condition is true. It will call t.Fatal if it is not.
+func True(t *testing.T, condition bool, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !condition {
@@ -38,8 +40,8 @@ func assertTrue(t *testing.T, condition bool, messageFormatAndArgs ...any) {
 	}
 }
 
-// assertFalse asserts that condition is false. It will call t.Fatal if it is not.
-func assertFalse(t *testing.T, condition bool, messageFormatAndArgs ...any) {
+// False asserts that condition is false. It will call t.Fatal if it is not.
+func False(t *testing.T, condition bool, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if condition {
@@ -48,8 +50,10 @@ func assertFalse(t *testing.T, condition bool, messageFormatAndArgs ...any) {
 	}
 }
 
-// assertNil asserts that actual is nil. It will call t.Fatal if it is not.
-func assertNil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
+// pointer assertions
+
+// Nil asserts that actual is nil. It will call t.Fatal if it is not.
+func Nil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual != nil {
@@ -58,8 +62,8 @@ func assertNil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
 	}
 }
 
-// assertNotNil asserts that actual is not nil. It will call t.Fatal if it is.
-func assertNotNil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
+// NotNil asserts that actual is not nil. It will call t.Fatal if it is.
+func NotNil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual == nil {
@@ -68,8 +72,10 @@ func assertNotNil[T any](t *testing.T, actual *T, messageFormatAndArgs ...any) {
 	}
 }
 
-// assertEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
-func assertEquals[T comparable](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
+// equality assertions
+
+// Equals asserts that expected and actual are equal. It will call t.Fatal if they are not.
+func Equals[T comparable](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual != expected {
@@ -78,8 +84,8 @@ func assertEquals[T comparable](t *testing.T, expected, actual T, messageFormatA
 	}
 }
 
-// assertNotEquals asserts that expected and actual are not equal. It will call t.Fatal if they are.
-func assertNotEquals[T comparable](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
+// NotEquals asserts that expected and actual are not equal. It will call t.Fatal if they are.
+func NotEquals[T comparable](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual == expected {
@@ -88,8 +94,8 @@ func assertNotEquals[T comparable](t *testing.T, expected, actual T, messageForm
 	}
 }
 
-// assertDeepEquals asserts that expected and actual are equal according to reflect.DeepEqual. It will call t.Fatal if they are not.
-func assertDeepEquals[T any](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
+// DeepEquals asserts that expected and actual are equal according to reflect.DeepEqual. It will call t.Fatal if they are not.
+func DeepEquals[T any](t *testing.T, expected, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !reflect.DeepEqual(actual, expected) {
@@ -114,8 +120,8 @@ func assertDeepEquals[T any](t *testing.T, expected, actual T, messageFormatAndA
 	}
 }
 
-// assertSliceEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
-func assertSliceEquals[T comparable](t *testing.T, expected, actual []T, messageFormatAndArgs ...any) {
+// SliceEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
+func SliceEquals[T comparable](t *testing.T, expected, actual []T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if len(actual) != len(expected) {
@@ -138,8 +144,8 @@ func assertSliceEquals[T comparable](t *testing.T, expected, actual []T, message
 	}
 }
 
-// assertMapEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
-func assertMapEquals[K comparable, V comparable](t *testing.T, expected, actual map[K]V, messageFormatAndArgs ...any) {
+// MapEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
+func MapEquals[K comparable, V comparable](t *testing.T, expected, actual map[K]V, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if len(actual) != len(expected) {
@@ -161,8 +167,10 @@ func assertMapEquals[K comparable, V comparable](t *testing.T, expected, actual 
 	}
 }
 
-// assertGreaterThan asserts that actual is greater than lowerBound. It will call t.Fatal if it isn't.
-func assertGreaterThan[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
+// comparison assertions
+
+// GreaterThan asserts that actual is greater than lowerBound. It will call t.Fatal if it isn't.
+func GreaterThan[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual <= lowerBound {
@@ -171,8 +179,8 @@ func assertGreaterThan[T cmp.Ordered](t *testing.T, lowerBound, actual T, messag
 	}
 }
 
-// assertGreaterThanOrEqualTo asserts that actual is greater than or equal to lowerBound. It will call t.Fatal if it isn't.
-func assertGreaterThanOrEqualTo[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
+// GreaterThanOrEqualTo asserts that actual is greater than or equal to lowerBound. It will call t.Fatal if it isn't.
+func GreaterThanOrEqualTo[T cmp.Ordered](t *testing.T, lowerBound, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual < lowerBound {
@@ -181,8 +189,8 @@ func assertGreaterThanOrEqualTo[T cmp.Ordered](t *testing.T, lowerBound, actual 
 	}
 }
 
-// assertLessThan asserts that actual is less than upperBound. It will call t.Fatal if it isn't.
-func assertLessThan[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
+// LessThan asserts that actual is less than upperBound. It will call t.Fatal if it isn't.
+func LessThan[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual >= upperBound {
@@ -191,8 +199,8 @@ func assertLessThan[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFo
 	}
 }
 
-// assertLessThanOrEqualTo asserts that actual is less than or equal to upperBound. It will call t.Fatal if it isn't.
-func assertLessThanOrEqualTo[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
+// LessThanOrEqualTo asserts that actual is less than or equal to upperBound. It will call t.Fatal if it isn't.
+func LessThanOrEqualTo[T cmp.Ordered](t *testing.T, upperBound, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual > upperBound {
@@ -201,8 +209,8 @@ func assertLessThanOrEqualTo[T cmp.Ordered](t *testing.T, upperBound, actual T, 
 	}
 }
 
-// assertBetween asserts that actual is between lowerBound and upperBound (inclusive). It will call t.Fatal if it isn't.
-func assertBetween[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T, messageFormatAndArgs ...any) {
+// Between asserts that actual is between lowerBound and upperBound (inclusive). It will call t.Fatal if it isn't.
+func Between[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if actual < lowerBound || actual > upperBound {
@@ -211,8 +219,10 @@ func assertBetween[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T
 	}
 }
 
-// assertStartsWith asserts that actual starts with prefix. It will call f.Fatal if it doesn't.
-func assertStartsWith(t *testing.T, prefix string, actual string, messageFormatAndArgs ...any) {
+// string assertions
+
+// StartsWith asserts that actual starts with prefix. It will call f.Fatal if it doesn't.
+func StartsWith(t *testing.T, prefix string, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.HasPrefix(actual, prefix) {
@@ -221,8 +231,8 @@ func assertStartsWith(t *testing.T, prefix string, actual string, messageFormatA
 	}
 }
 
-// assertEndsWith asserts that actual ends with postfix. It will call f.Fatal if it doesn't.
-func assertEndsWith(t *testing.T, postfix string, actual string, messageFormatAndArgs ...any) {
+// EndsWith asserts that actual ends with postfix. It will call f.Fatal if it doesn't.
+func EndsWith(t *testing.T, postfix string, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.HasSuffix(actual, postfix) {
@@ -231,8 +241,8 @@ func assertEndsWith(t *testing.T, postfix string, actual string, messageFormatAn
 	}
 }
 
-// assertContains asserts that actual contains substring. It will call f.Fatal if it doesn't.
-func assertContains(t *testing.T, substring string, actual string, messageFormatAndArgs ...any) {
+// Contains asserts that actual contains substring. It will call f.Fatal if it doesn't.
+func Contains(t *testing.T, substring string, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.Contains(actual, substring) {
@@ -241,9 +251,9 @@ func assertContains(t *testing.T, substring string, actual string, messageFormat
 	}
 }
 
-// assertMatchesRegex asserts that actual matches regex, which needs to include start-of-string (^) and end-of-string ($) anchors if necessary.
+// MatchesRegex asserts that actual matches regex, which needs to include start-of-string (^) and end-of-string ($) anchors if necessary.
 // It will call f.Fatal if it doesn't.
-func assertMatchesRegex(t *testing.T, regex regexp.Regexp, actual string, messageFormatAndArgs ...any) {
+func MatchesRegex(t *testing.T, regex regexp.Regexp, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !regex.MatchString(actual) {
@@ -252,9 +262,11 @@ func assertMatchesRegex(t *testing.T, regex regexp.Regexp, actual string, messag
 	}
 }
 
-// assertPanics asserts that execution of the supplied executable results in a panic. It returns the value passed to the panic call.
+// other assertions
+
+// Panics asserts that execution of the supplied executable results in a panic. It returns the value passed to the panic call.
 // It will call t.Fatal if no panic occurred.
-func assertPanics(t *testing.T, executable func(t *testing.T), messageFormatAndArgs ...any) any {
+func Panics(t *testing.T, executable func(t *testing.T), messageFormatAndArgs ...any) any {
 	t.Helper()
 
 	var result any
@@ -277,8 +289,8 @@ func assertPanics(t *testing.T, executable func(t *testing.T), messageFormatAndA
 	return result
 }
 
-// assertInstanceOf asserts that atual is an instance of the function's generic type. It will call t.Fatal if it is not.
-func assertInstanceOf[T any](t *testing.T, actual any, messageFormatAndArgs ...any) T { //nolint:ireturn
+// InstanceOf asserts that atual is an instance of the function's generic type. It will call t.Fatal if it is not.
+func InstanceOf[T any](t *testing.T, actual any, messageFormatAndArgs ...any) T { //nolint:ireturn
 	t.Helper()
 
 	if v, ok := actual.(T); ok {
@@ -302,10 +314,10 @@ func assertInstanceOf[T any](t *testing.T, actual any, messageFormatAndArgs ...a
 	return result
 }
 
-// assertTimeout asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
+// Timeout asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
 //
 // The executable will be executed in the current thread, and this function will not end until the executable has completed.
-func assertTimeout[T any](t *testing.T, timeout time.Duration, executable func(t *testing.T) T, messageFormatAndArgs ...any) T { //nolint:ireturn
+func Timeout[T any](t *testing.T, timeout time.Duration, executable func(t *testing.T) T, messageFormatAndArgs ...any) T { //nolint:ireturn
 	t.Helper()
 
 	start := time.Now()
@@ -325,13 +337,13 @@ func assertTimeout[T any](t *testing.T, timeout time.Duration, executable func(t
 	return result
 }
 
-// assertTimeoutNoReturn asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
+// TimeoutNoReturn asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
 //
 // The executable will be executed in the current thread, and this function will not end until the executable has completed.
-func assertTimeoutNoReturn(t *testing.T, timeout time.Duration, executable func(t *testing.T), messageFormatAndArgs ...any) {
+func TimeoutNoReturn(t *testing.T, timeout time.Duration, executable func(t *testing.T), messageFormatAndArgs ...any) {
 	t.Helper()
 
-	assertTimeout(t, timeout, func(t *testing.T) any {
+	Timeout(t, timeout, func(t *testing.T) any {
 		t.Helper()
 
 		executable(t)
@@ -340,8 +352,8 @@ func assertTimeoutNoReturn(t *testing.T, timeout time.Duration, executable func(
 	}, messageFormatAndArgs...)
 }
 
-// assertTimeoutPreemptivelyf asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
-func assertTimeoutPreemptively[T any](t *testing.T, timeout time.Duration, executable func(t *testing.T, ctx context.Context) T, messageFormatAndArgs ...any) T { //nolint:ireturn
+// TimeoutPreemptively asserts that execution of the supplied executable completes before the timeout is exceeded. It will call t.Fatal if it does not.
+func TimeoutPreemptively[T any](t *testing.T, timeout time.Duration, executable func(t *testing.T, ctx context.Context) T, messageFormatAndArgs ...any) T { //nolint:ireturn
 	t.Helper()
 
 	type executionResult struct {
@@ -395,12 +407,12 @@ func assertTimeoutPreemptively[T any](t *testing.T, timeout time.Duration, execu
 	return result.value
 }
 
-// assertTimeoutPreemptivelyNoReturnf asserts that execution of the supplied executable completes before the timeout is exceeded.
+// TimeoutPreemptivelyNoReturn asserts that execution of the supplied executable completes before the timeout is exceeded.
 // It will call t.Fatal if it does not.
-func assertTimeoutPreemptivelyNoReturn(t *testing.T, timeout time.Duration, executable func(t *testing.T, ctx context.Context), messageFormatAndArgs ...any) {
+func TimeoutPreemptivelyNoReturn(t *testing.T, timeout time.Duration, executable func(t *testing.T, ctx context.Context), messageFormatAndArgs ...any) {
 	t.Helper()
 
-	assertTimeoutPreemptively(t, timeout, func(t *testing.T, ctx context.Context) any {
+	TimeoutPreemptively(t, timeout, func(t *testing.T, ctx context.Context) any {
 		t.Helper()
 
 		executable(t, ctx)
