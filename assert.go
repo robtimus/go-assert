@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -144,6 +145,32 @@ func SliceEquals[T comparable](t *testing.T, expected, actual []T, messageFormat
 	}
 }
 
+// SliceEqualsInAnyOrder asserts that expected and actual contain the same elements, ignoring order. It will call t.Fatal if they are not.
+func SliceEqualsInAnyOrder[T comparable](t *testing.T, expected, actual []T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	remainingExpected := slices.Clone(expected)
+
+	for _, v := range actual {
+		actualValue := v
+
+		index := slices.Index(remainingExpected, actualValue)
+		if index == -1 {
+			reason := fmt.Sprintf("slice has unexpected element <%v>, expected: <%v> in any order but was: <%v>", actualValue, expected, actual)
+			reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+
+			return
+		}
+
+		remainingExpected = slices.Delete(remainingExpected, index, index+1)
+	}
+
+	if len(remainingExpected) != 0 {
+		reason := fmt.Sprintf("slice has no matches for <%v>, expected: <%v> in any order but was: <%v>", remainingExpected, expected, actual)
+		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+	}
+}
+
 // MapEquals asserts that expected and actual are equal. It will call t.Fatal if they are not.
 func MapEquals[K comparable, V comparable](t *testing.T, expected, actual map[K]V, messageFormatAndArgs ...any) {
 	t.Helper()
@@ -260,6 +287,73 @@ func MatchesRegex(t *testing.T, regex regexp.Regexp, actual string, messageForma
 		reason := fmt.Sprintf("expected: a string matching regex <%s> but was: <%s>", regex.String(), actual)
 		reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
 	}
+}
+
+// other slice assertions
+
+// ContainsElement asserts that actual contains an element equal to expectedElement. It will call f.Fatal if it doesn't.
+func ContainsElement[T comparable](t *testing.T, expectedElement T, actual []T, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	for _, v := range actual {
+		actualValue := v
+
+		if actualValue == expectedElement {
+			return
+		}
+	}
+
+	reason := fmt.Sprintf("expected: a slice containing element <%v> but was: <%v>", expectedElement, actual)
+	reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+}
+
+// other map assertions
+
+// ContainsKey asserts that actual contains a key equal to expectedKey. It will call f.Fatal if it doesn't.
+func ContainsKey[K comparable, V any](t *testing.T, expectedKey K, actual map[K]V, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if _, ok := actual[expectedKey]; ok {
+		return
+	}
+
+	reason := fmt.Sprintf("expected: a map containing key <%v> but was: <%v>", expectedKey, actual)
+	reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+}
+
+// ContainsValue asserts that actual contains a value equal to expectedValue. It will call f.Fatal if it doesn't.
+func ContainsValue[K comparable, V comparable](t *testing.T, expectedValue V, actual map[K]V, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	for _, v := range actual {
+		actualValue := v
+
+		if actualValue == expectedValue {
+			return
+		}
+	}
+
+	reason := fmt.Sprintf("expected: a map containing value <%v> but was: <%v>", expectedValue, actual)
+	reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+}
+
+// ContainsMapping asserts that actual contains a key equal to expectedKey with a matching value equal to expectedValue. It will call f.Fatal if it doesn't.
+func ContainsMapping[K comparable, V comparable](t *testing.T, expectedKey K, expectedValue V, actual map[K]V, messageFormatAndArgs ...any) {
+	t.Helper()
+
+	if v, ok := actual[expectedKey]; ok {
+		actualValue := v
+
+		if actualValue != expectedValue {
+			reason := fmt.Sprintf("expected: a map containing mapping <%v>:<%v> but was: <%v>", expectedKey, expectedValue, actual)
+			reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
+		}
+
+		return
+	}
+
+	reason := fmt.Sprintf("expected: a map containing mapping <%v>:<%v> but was: <%v>", expectedKey, expectedValue, actual)
+	reportAssertionFailure(t, createAssertionFailureMessage(reason, messageFormatAndArgs...))
 }
 
 // other assertions

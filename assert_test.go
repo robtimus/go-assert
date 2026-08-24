@@ -472,6 +472,90 @@ func TestSliceEqualsWithMessageAndDifferentContent(t *testing.T) {
 	}
 }
 
+func TestSliceEqualsInAnyOrderWithEqualElements(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		SliceEqualsInAnyOrder(t, []int{1, 1, 2, 2, 3, 3, 4, 4}, []int{1, 2, 3, 4, 4, 3, 2, 1})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestSliceEqualsInAnyOrderWithExpectedElementsMissing(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		SliceEqualsInAnyOrder(t, []int{1, 1, 2, 2, 3, 3, 4, 4}, []int{1, 2, 3, 4, 3, 2})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "slice has no matches for <[1 4]>, expected: <[1 1 2 2 3 3 4 4]> in any order but was: <[1 2 3 4 3 2]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestSliceEqualsInAnyOrderWithUnexpectedElements(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		SliceEqualsInAnyOrder(t, []int{1, 1, 2, 2, 3, 3, 4, 4}, []int{1, 2, 3, 4, 5, 4, 3, 2, 1})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "slice has unexpected element <5>, expected: <[1 1 2 2 3 3 4 4]> in any order but was: <[1 2 3 4 5 4 3 2 1]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestSliceEqualsInAnyOrderWithMessageWithExpectedElementsMissing(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		SliceEqualsInAnyOrder(t, []int{1, 1, 2, 2, 3, 3, 4, 4}, []int{1, 2, 3, 4, 3, 2}, "this needed to be %v in any order", []int{1, 1, 2, 2, 3, 3, 4, 4})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be [1 1 2 2 3 3 4 4] in any order ==> slice has no matches for <[1 4]>, expected: <[1 1 2 2 3 3 4 4]> in any order but was: <[1 2 3 4 3 2]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestSliceEqualsInAnyOrderWithMessageWithUnexpectedElements(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		SliceEqualsInAnyOrder(t, []int{1, 1, 2, 2, 3, 3, 4, 4}, []int{1, 2, 3, 4, 5, 4, 3, 2, 1}, "this needed to be %v in any order", []int{1, 1, 2, 2, 3, 3, 4, 4})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needed to be [1 1 2 2 3 3 4 4] in any order ==> slice has unexpected element <5>, expected: <[1 1 2 2 3 3 4 4]> in any order but was: <[1 2 3 4 5 4 3 2 1]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
 func TestMapEqualsWithEqualMaps(t *testing.T) {
 	result := runTest(t, func(t *testing.T) {
 		t.Helper()
@@ -1066,6 +1150,234 @@ func TestMatchesRegexWithMessageWithoutMatch(t *testing.T) {
 	}
 
 	expected := "this needs to match ^lo wo ==> expected: a string matching regex <^lo wo> but was: <hello world>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsElementWithElementFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsElement(t, 3, []int{1, 2, 3, 4})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestContainsElementWithElementNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsElement(t, 5, []int{1, 2, 3, 4})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a slice containing element <5> but was: <[1 2 3 4]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsElementWithMessageWithElementNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsElement(t, 5, []int{1, 2, 3, 4}, "this needs to contain element %d", 5)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain element 5 ==> expected: a slice containing element <5> but was: <[1 2 3 4]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsKeyWithKeyFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsKey(t, "b", map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestContainsKeyWithKeyNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsKey(t, "d", map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a map containing key <d> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsKeyWithMessageWithKeyNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsKey(t, "d", map[string]int{"a": 1, "b": 2, "c": 3}, "this needs to contain key %s", "d")
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain key d ==> expected: a map containing key <d> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsValueWithValueFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsValue(t, 2, map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestContainsValueWithValueNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsValue(t, 4, map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a map containing value <4> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsValueWithMessageWithValueNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsValue(t, 4, map[string]int{"a": 1, "b": 2, "c": 3}, "this needs to contain value %d", 4)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain value 4 ==> expected: a map containing value <4> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsMappingWithKeyFoundAndEqualValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsMapping(t, "b", 2, map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if result.failed {
+		t.Fatalf("expected success but got failure; output: %s", result.output)
+	}
+}
+
+func TestContainsMappingWithKeyNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsMapping(t, "d", 2, map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a map containing mapping <d>:<2> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsMappingWithKeyFoundAndDifferentValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsMapping(t, "b", 3, map[string]int{"a": 1, "b": 2, "c": 3})
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "expected: a map containing mapping <b>:<3> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsMappingWithMessageWithKeyNotFound(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsMapping(t, "d", 2, map[string]int{"a": 1, "b": 2, "c": 3}, "this needs to contain mapping %s:%d", "d", 2)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain mapping d:2 ==> expected: a map containing mapping <d>:<2> but was: <map[a:1 b:2 c:3]>"
+
+	if result.output != expected {
+		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
+	}
+}
+
+func TestContainsMappingWithMessageWithKeyFoundAndDifferentValue(t *testing.T) {
+	result := runTest(t, func(t *testing.T) {
+		t.Helper()
+
+		ContainsMapping(t, "b", 3, map[string]int{"a": 1, "b": 2, "c": 3}, "this needs to contain mapping %s:%d", "b", 3)
+	})
+
+	if !result.failed {
+		t.Fatalf("expected failure but got success; output: %s", result.output)
+	}
+
+	expected := "this needs to contain mapping b:3 ==> expected: a map containing mapping <b>:<3> but was: <map[a:1 b:2 c:3]>"
 
 	if result.output != expected {
 		t.Fatalf("expected output: <%v> but was: <%v>", expected, result.output)
