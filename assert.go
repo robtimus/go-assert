@@ -249,7 +249,7 @@ func Between[T cmp.Ordered](t *testing.T, lowerBound, upperBound, actual T, mess
 // string assertions
 
 // StartsWith asserts that actual starts with prefix. It will call f.Fatal if it doesn't.
-func StartsWith(t *testing.T, prefix string, actual string, messageFormatAndArgs ...any) {
+func StartsWith(t *testing.T, prefix, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.HasPrefix(actual, prefix) {
@@ -259,7 +259,7 @@ func StartsWith(t *testing.T, prefix string, actual string, messageFormatAndArgs
 }
 
 // EndsWith asserts that actual ends with postfix. It will call f.Fatal if it doesn't.
-func EndsWith(t *testing.T, postfix string, actual string, messageFormatAndArgs ...any) {
+func EndsWith(t *testing.T, postfix, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.HasSuffix(actual, postfix) {
@@ -269,7 +269,7 @@ func EndsWith(t *testing.T, postfix string, actual string, messageFormatAndArgs 
 }
 
 // Contains asserts that actual contains substring. It will call f.Fatal if it doesn't.
-func Contains(t *testing.T, substring string, actual string, messageFormatAndArgs ...any) {
+func Contains(t *testing.T, substring, actual string, messageFormatAndArgs ...any) {
 	t.Helper()
 
 	if !strings.Contains(actual, substring) {
