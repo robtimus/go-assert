@@ -5,5 +5,7 @@
 
 Simple assertions for Go testing.
 
-This project is a simple alternative to [testify](https://github.com/stretchr/testify). Unlike testify, this project should not be added as dependency to your project. That either means that testify is transitively added to projects that use your project, or you need a separate test project. The latter means that coverage reports 
+This project is a simple alternative to [testify](https://github.com/stretchr/testify). Unlike testify, this project should not be added as dependency to your project. Using testify either transitively adds it to projects that use your project, or it requires a separate test project. The latter means that coverage reports may not be accurate.
 Instead, file [`assert.go`](https://github.com/robtimus/go-assert/blob/master/assert.go) should be copied to your repository in an `internal/assert` folder. It can then be imported using `<base-package>/internal/assert`, and assertions can be called as `assert.Equals`, etc.
+
+All assertion functions are variadic. After the required parameters the `messageFormatAndArgs` parameter allows you to provide a message in `fmt.Printf` style and arguments for that message.
